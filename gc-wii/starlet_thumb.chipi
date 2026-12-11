@@ -234,6 +234,9 @@ b.uncond op=0b111 [12:11]=0b00 offset:branch11[10:0]
 blh op=0b111 [12:11]=0b10 prefix:link_high[10:0]
     | "blh {prefix}"
 
+blx.imm op=0b111 [12:11]=0b01 suffix:link_low[10:0]
+        | "blx lr, #{suffix}"
+
 bll op=0b111 [12:11]=0b11 suffix:link_low[10:0]
     | "bll lr, #{suffix}"
 
@@ -256,4 +259,4 @@ dispatch immediate_transfer {
 }
 dispatch address { add.pc, add.sp, add.sp_adjust, sub.sp_adjust }
 dispatch multiple_transfer { push, pop, stmia, ldmia }
-dispatch branch { b.*, bx, blx, blh, bll }
+dispatch branch { b.*, bx, blx, blh, blx.imm, bll }
